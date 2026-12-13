@@ -285,7 +285,7 @@ body{
    HEADER / HERO SECTION
    ========================================================================== */
 header {
-  background-image: linear-gradient(rgba(47, 53, 56, 0.5), rgba(47, 53, 56, 0.5)), url('https://lh3.googleusercontent.com/d/1A3raWsspM7z9qMNMJFgo5CctmOqVCMqW');
+  background-image: linear-gradient(90deg, rgba(25, 28, 30, 0.45) 0%, rgba(25, 28, 30, 0.2) 40%, rgba(25, 28, 30, 0) 70%), url('https://lh3.googleusercontent.com/d/1A3raWsspM7z9qMNMJFgo5CctmOqVCMqW');
   background-size: cover;
   background-position: center;
   padding: 3.0rem 2rem;
@@ -808,3 +808,6 @@ a.tab-btn { text-decoration: none; }
 .mini-list .mini-loc { display: block; color: var(--muted); font-size: 1.15rem; }
 .tab-content p.fine-print { font-family: var(--font-ui); font-size: 1.15rem; color: var(--muted); margin-top: .6rem; line-height: 1.5; }
 
+
+/* Header: keep the title readable now that the photo isn't dimmed all over */
+header h1 { text-shadow: 0 1px 3px rgba(0,0,0,.45), 0 2px 18px rgba(0,0,0,.35); }

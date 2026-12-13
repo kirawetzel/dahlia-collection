@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kira's Garden & Dahlia Collection - Zone 9B - San Jose, CA</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">Kira's Zone 9B Garden</div>
+    <div class="nav-menu">
+      <a href="https://www.instagram.com/willow_glen_flower_girl" target="_blank" class="nav-ig-link">
+        <svg style="width:16px; height:16px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0 3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+         flower lessons & bouquets: @willow_glen_flower_girl 
+      </a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="header-container">
+    <img src="https://lh3.googleusercontent.com/d/1isKRxCmOnNgHMxmNmyN3QkwC7gUZsIF-" alt="Kira Profile Image" class="profile-photo" onerror="this.style.display='none'">
+    <div class="header-text">
+      <h1>Blooms with a Purpose</h1>
+    </div>
+  </div>
+</header>
+
+<section class="info-section">
+  <div class="info-container">
+    
+    <!-- =====================================================================
+         TAB BUTTONS — 8 tabs in new organized order
+         ===================================================================== -->
+    <!-- Mobile-only "Menu" toggle: tucks all tabs except the active one behind a small hamburger control -->
+    <button class="tab-menu-toggle" id="tabMenuToggle" aria-label="Toggle tabs menu" aria-expanded="false" onclick="toggleTabMenu()">
+      <span class="tab-toggle-bars">
+        <span class="tab-toggle-bar"></span>
+        <span class="tab-toggle-bar"></span>
+        <span class="tab-toggle-bar"></span>
+      </span>
+      <span class="tab-menu-label">Menu</span>
+    </button>
+    <div class="tab-container" id="tabContainer">
+      <button class="tab-btn active" onclick="setTab('tab-welcome', this)">Welcome!</button>
+      <button class="tab-btn" onclick="setTab('tab-home', this)">Home Garden</button>
+      <!-- Hidden for now; the tab's content is still below. Remove "hidden" to bring it back. -->
+      <button class="tab-btn" onclick="setTab('tab-cg', this)" hidden>Community Garden</button>
+      <a class="tab-btn" href="catalog-2027.html">Dahlia Planning - 2027</a>
+      <a class="tab-btn" href="2026.html">Dahlia Archives - 2026</a>
+      <button class="tab-btn" onclick="setTab('tab-practices', this)">Garden Practices</button>
+      <button class="tab-btn" onclick="setTab('tab-re', this)">The "Golden Hour": Flowers for Floofs</button>
+      <button class="tab-btn" onclick="setTab('tab-gallery', this)">Bouquet Gallery</button>
+      <!-- Hidden for now; remove "hidden" to bring it back. -->
+      <button class="tab-btn" onclick="setTab('tab-map', this)" hidden>Map / Layout</button>
+      <button class="tab-btn" onclick="setTab('tab-ab', this)">About Me</button>
+    </div>
+    
+    <!-- =====================================================================
+         TAB 1: WELCOME (shortened — orientation only)
+         ===================================================================== -->
+    <div id="tab-welcome" class="tab-content active">
+      <p>Welcome! If you've scanned a QR code, stopped by from a Master Gardener workshop, or are on a garden tour, you're in the right place.</p>
+      <br>
+      <p>This site is your guide to what's growing in my garden. The <strong>Home Garden</strong> tab has layout notes and tour tips, and <strong>Garden Practices</strong> covers how I grow and keep track of everything.</p>
+      <br>
+      <p><a href="catalog-2027.html">Dahlia Planning - 2027</a> has every variety I'm growing this season, with search and filters for garden, status, form and color. <a href="2026.html">Dahlia Archives - 2026</a> is the record of last season.</p>
+    </div>
+
+    <!-- =====================================================================
+         TAB 2: HOME GARDEN (new)
+         ===================================================================== -->
+    <div id="tab-home" class="tab-content">
+      <p class="garden-intro-block">You're standing at (or virtually visiting) my home garden in Willow Glen, San Jose, CA, growing zone 9B. I've been gardening here for several years, working to improve the clay soil to improve drainage. The garden is in the front yard, and if you turn around, spills out to the sidewalk strip, so there's quite a bit to take in. Although there are more flowers closer to the house, please stay on the sidewalk. All of these flowers are for sale in bouquets!</p>
+
+      <div class="garden-info-grid">
+        <div class="garden-info-card">
+          <h3>What's Growing</h3>
+          <ul>
+            <li>Dahlias (front beds, sideyard (on the right) and grow bags)</li>
+            <li>Zinnias, Celosia, Mums, Roses, Cosmos, Sages, Hummingbird Mints</li>
+            <li>Fruit trees: Giant Fuyu Persimmon, Violette de Bordeau Fig, and Miss Figgy Fig</li>
+            <li>Four different kinds of blueberries, strawberries, and purple Blauhide pole beans</li>
+            <li>Sidewalk strip: sunflowers, low-water natives, and dragonfruit</li>
+          </ul>
+        </div>
+
+        <div class="garden-info-card">
+          <h3>How to Orient Yourself</h3>
+          <ul>
+            <li>The left side and street-facing strip is lower-water and pollinator-focused. This is also where the Palora dragonfruit is.</li>
+            <li>Facing the house, Dahlias are in the front beds and run along the right side</li>
+            <li>The right side also has the fruit trees</li>
+          </ul>
+        </div>
+
+        <div class="garden-info-card">
+          <h3>🔍 Finding a Dahlia</h3>
+          <ul>
+            <li>The list at the bottom of this tab shows the dahlias planted here this season, in bed order (Row-Pos)</li>
+            <li>For photos and full notes, open <a href="catalog-2027.html">Dahlia Planning - 2027</a></li>
+          </ul>
+        </div>
+
+        <div class="garden-info-card">
+          <h3>A Few Requests</h3>
+          <ul>
+            <li>Please stay on the sidewalk</li>
+            <li>Feel free to photograph anything you see!</li>
+            <li>Please do not take any blooms, fruits, etc.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="garden-dahlias" id="home-dahlias">
+        <h3>Dahlias in the Home Garden (2027)</h3>
+        <ul class="mini-list"></ul>
+        <p class="fine-print">Loading this season's list…</p>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         TAB 3: COMMUNITY GARDEN (new)
+         ===================================================================== -->
+    <div id="tab-cg" class="tab-content">
+      <p class="garden-intro-block">The community garden plot is where the dahlia collection really expands. With more square footage and full sun from morning to evening, it's home to over 115 dahlia varieties alongside a rotating mix of vegetables and annual flowers. These flowers are not available for bouquet purchases.</p>
+
+      <div class="garden-info-grid">
+        <div class="garden-info-card">
+          <h3>Dahlias</h3>
+          <p>115+ varieties spanning dinner plates, decoratives, balls, pompons, waterlilies, and more. This is the trial garden, some are established favorites, others are first-year experiments for my friends.</p>
+			  <BR>
+			<p>It's also my place to dabble in breeding science. Also, did you know that dahlia tubers are a food source? yes, they're edible because they are potatoes! You can find dahlia beer, kimchi, and other similar potato recipes using dahlias. </p>
+        </div>
+
+        <div class="garden-info-card">
+          <h3>Vegetables & Flowers</h3>
+          <ul>
+            <li>Tomatoes, eggplant, peppers, beans, peas</li>
+            <li>Kabocha squash, Korean cucumber, zucchini</li>
+            <li>Sweet Corn and bulbing onions</li>
+            <li>Annual companion flowers throughout, like Yarrow, French Marigolds and Sweet Alyssum</li>
+            <li>Dahlias, Zinnias, Snapdragons, Sunflowers, Statice, Celosia, and Cosmos</li>
+				<li>Chives, Cinnamon Basil, Genovese Basil, Lavender, and perhaps some other herbs</li> 
+          </ul>
+        </div>
+
+        <div class="garden-info-card">
+          <h3>Navigating the Rows</h3>
+          <ul>
+            <li>Dahlia rows run north–south; Row 1, position A is near the corn, and row 9, position L is near the hose reel markers are at the head of each bed</li>
+            <li>Each plant starts the season with a small label until it blooms, then I tie orange flag tape around it with the name of the cultivar. The orange flag tape is a visual indicator that the flower is true to type. It's the source of truth.</li>
+            <li>The link below opens <strong>Dahlia Planning - 2027</strong> filtered to this garden and <strong>sorted by Location</strong>, so the cards match the flowers' planted order</li>
+          </ul>
+        </div>
+
+        <div class="garden-info-card">
+          <h3>Gaps & Missing Plants</h3>
+          <p>If you notice a bare spot or a plant that looks unhealthy, check the <a href="catalog-2027.html?garden=CG">Dahlia Planning - 2027</a>, tap that variety's card and look at the 2027 Notes for the reason. Common causes: didn't sprout, culled due to viral infection, or lost to pest pressure.</p>
+        </div>
+
+        <div class="garden-info-card">
+          <h3>A Few Requests</h3>
+          <ul>
+            <li>Please stay on the designated paths between beds</li>
+            <li>Don't deadhead or cut anything, I sanitize my clippers between each plant</li>
+            <li>Photography is welcome and encouraged!</li>
+          </ul>
+        </div>
+
+        <div class="garden-info-card">
+          <h3>Season Timeline (Zone 9B)</h3>
+          <ul>
+            <li><strong>April - May:</strong> Tuber and cuttings planted on a rolling basis, sprouts emerging</li>
+            <li><strong>June – July:</strong> First blooms, pinching complete</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="fine-print">See what's growing here in <a href="catalog-2027.html?garden=CG">Dahlia Planning - 2027</a>.</p>
+    </div>
+
+    <!-- =====================================================================
+         TAB 4: GARDEN PRACTICES (new)
+         ===================================================================== -->
+    <div id="tab-practices" class="tab-content">
+
+      <div class="practice-section">
+        <div class="practice-heading">Growing in Zone 9B</div>
+        <div class="practice-body">
+          <p>San Jose's Zone 9B is one of the best climates on earth for dahlias and year round gardening with long, warm summers, mild winters, and very little frost risk mean tubers can stay in the ground year-round, although I typically dig at the end of the season. I usually try to plant my dahlias in February and March to see the first blooms in April or May, with peak production running August through October, and the plants keep going well into November. In 2026 I had a late start</p>
+          <p>The tradeoff is heat management in July and August, when temperatures can stress plants during bud formation. I mulch heavily using rice straw to maintain soil health and regulate temperatures during heat waves.</p>
+        </div>
+      </div>
+
+      <div class="practice-section">
+        <div class="practice-heading">Integrated Pest Management (IPM)</div>
+        <div class="practice-body">
+          <p>I use only OMRI listed (Organic Materials Review Institute) products. Rather than reaching for pesticides, both gardens run on a biological IPM program. The philosophy is to build a system that manages itself, beneficial predators doing the work so I don't have to. Additionally, because I mix food and flowers in both gardens, it's important to make sure I'm not using anything that could be really harmful to people.</p>
+          <div class="practice-callout">
+            <strong>Beneficial insect releases (current program):</strong>
+            <ul>
+              <li><strong>Lacewings</strong>, generalist predators; effective against thrips, aphids, whitefly, and small caterpillars at the larval stage</li>
+              <li><strong>Minute pirate bugs</strong>, highly aggressive thrips predators; faster-acting than lacewings and effective across all thrip life stages</li>
+               <li><strong>AzaMax</strong>, an OMRI certified systemic miticide, entering the plants cells where pests with sucking mouthparts feed (primarily mites). This disrupts the reproductive system of the pest that eats the plant and lays eggs in its tissues.</li>
+              <li>For beneficial insects, releases run on a <strong>3-4 week cadence</strong> throughout the season, timed to pest pressure rather than a fixed calendar</li>
+            </ul>
+          </div>
+          <p style="margin-top:0.8rem;">I don't mulch my squash to minimize squash vine borers, there is nowhere to hide. The goal is threshold-based management: intervene when counts are trending up, not on autopilot.</p>
+        </div>
+      </div>
+
+      <div class="practice-section">
+        <div class="practice-heading">Soil Health</div>
+        <div class="practice-body">
+          <p>Everything starts underground. Each spring I incorporate 4-5 cubic yards of fresh compost, about 200 pounds of alfalfa pellets, bone meal into dahlia beds, amending throughout the season as needed. I avoid synthetic fertilizers in favor of slow-release organics and compost teas during the growing season. My dahlias get Alaska Fish Emulsion 1x monthly until they begin to bloom, and once they're green lush they're able to support bloom production so I stop feeding them.</p>
+          <p>When a plant shows signs of viral infection such as mosaic patterns, stunted growth, color breaking on blooms, it gets removed immediately and it goes into the trash can, not the compost. I treat viral pressure seriously because it spreads through tubers and tools.</p>
+          <p>In the community garden, I rotate non-dahlia crops through beds between seasons to prevent nutrient depletion and reduce soilborne disease pressure.</p>
+        </div>
+      </div>
+      <div class="practice-section">
+        <div class="practice-heading">Dahlia Culture Practices</div>
+        <div class="practice-body">
+          <div class="practice-callout">
+            <ul>
+              <li><strong>Pinching:</strong> All plants are pinched after the 3rd or 4th node pair to encourage branching. This produces more stems and better vase-life flowers versus letting a single leader run.</li>
+              <li><strong>Staking:</strong>Most of the dahlias require heavy staking and I rely on them to support each other.</li>
+              <li><strong>Disbudding:</strong> I disbud to one terminal bud per stem.</li>
+              <li><strong>Cutting:</strong> I cut very deeply to the bud union on every harvest to keep the plant productive. It can hurt to cut so deeply, but you get more flowers in the long run!</li>
+              <li><strong>Water:</strong> Deep, infrequent watering through drip irrigation. Dahlias hate sitting in wet soil but also hate drying out completely during bud formation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-section">
+        <div class="practice-heading">Data-Driven Tracking</div>
+        <div class="practice-body">
+          <p>As a UC Master Gardener, my approach is rooted in observation and evidence. When something goes wrong, I treat it as data rather than a loss. Every variety in the collection is tracked, status, location, estimated height, bloom form, and field notes, so I can make informed decisions about what to grow again, what to trial at larger scale, and what to retire.</p>
+          <p>That's what this entire website is: a living, season-by-season record. The <a href="catalog-2027.html">Dahlia Planning - 2027</a> is pulled live from my growing spreadsheet, so what you see is current as of this season.</p>
+        </div>
+      </div>
+
+      <div class="practice-section">
+        <div class="practice-heading">Hybridizing (New in 2026!)</div>
+        <div class="practice-body">
+          <p>2026 is my first season attempting dahlia hybridization. I'm really focused on bringing more petaloids into my garden Crosses are tagged and tracked separately; seedlings won't bloom until 2027 at the earliest. Watch this space.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- =====================================================================
+         TAB 5: THE "GOLDEN HOUR" — unchanged from original
+         ===================================================================== -->
+    <div id="tab-re" class="tab-content">
+      <div class="rescue-layout">
+        <div class="rescue-images">
+          <img src="https://lh3.googleusercontent.com/d/1Sms0-9WNWU6fYNo5-DePr_GrGl0as4Mm" alt="Golden Hour primary image" class="dog-photo-hero" onerror="this.style.display='none'">
+          
+          <div class="rescue-gallery-row">
+            <img src="https://lh3.googleusercontent.com/d/1ovYb5d0FQAPJVVqUdWOYC4mkjiwqK89h" alt="Rescue impact photo" class="dog-photo" onerror="this.style.display='none'">
+            <img src="https://lh3.googleusercontent.com/d/1e5M3QVYJK-OPwkChfn7-FrMnBWCXtLYX" alt="Dog in a flower crown" class="dog-photo" onerror="this.style.display='none'">
+          </div>
+        </div>
+        <div class="rescue-text">
+          <p>Dahlias are a hobby for me. Every single floral arrangement crafted from my cut garden goes directly toward making a difference. I sell seasonal handcrafted bouquets locally, and <strong>100% of the profits are donated monthly to the senior fund of local Golden Retriever Rescue organizations</strong> to help fund medical care, supplies, and housing pipelines for senior dogs in need.</p>
+          <p>Many people ask me if I sell or trade dahlias. Since this is a hobby, I don't sell dahlia tubers or cuttings throughout the year, however, at the end of the season, I dig & divide my tubers for a one time fall tuber sale of things I won't grow anymore or have excess of. Profits of this tuber sale also go to charity. Look out for that tuber sale each November (zone 9B).</p>
+          <p>For excellent dahlia sellers, please shop with two wonderful women:</p>
+          
+          <ul class="garden-network">
+            
+            <li class="network-item">
+              <svg class="web-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+              <a class="network-link" href="https://www.dandelionlanedahlias.com" target="_blank">Dandelion Lane Website</a>
+              
+              <span class="network-amp">&</span>
+              
+              <svg class="ig-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0 3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              <a class="network-link" href="https://www.instagram.com/dandelion_lane_dahlias/" target="_blank">Instagram</a>
+            </li>
+            
+            <li class="network-item">
+              <svg class="web-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+              <a class="network-link" href="https://www.rozaviewfarm.com" target="_blank">Roza View Farm Website</a>
+              <span class="network-amp">&</span>
+              <svg class="ig-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0 3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              <a class="network-link" href="https://www.instagram.com/rozaviewfarm/" target="_blank">Instagram</a>
+            </li>
+          </ul>
+          </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         TAB 6: BOUQUET GALLERY — unchanged from original
+         ===================================================================== -->
+    <div id="tab-gallery" class="tab-content">
+      <div class="gallery-intro">
+        <p style="margin-bottom: 10px;"><strong>Seasonal Arrangements & Garden Snapshots</strong></p>
+        <p>Examples of bouquets and important garden notes.</p>
+      </div>
+      
+      <div class="carousel-wrapper">
+        <button class="carousel-btn" onclick="scrollCarousel(-1)">❮</button>
+        <div class="carousel-container" id="bouquet-carousel">
+          
+          <div class="carousel-item">
+            <img src="https://lh3.googleusercontent.com/d/1-agNiTZRhyTrpDULKTspvPu-LJLzL6RJ?w=400&auto=format&fit=crop" class="carousel-img" alt="Bouquet 1">
+            <div class="carousel-caption">$18 Bouquet</div>
+          </div>
+          
+          <div class="carousel-item">
+            <img src="https://lh3.googleusercontent.com/d/1g4OD3tIqo-BGEUYjYl3ZJFJpoBgaTMyX?w=400&auto=format&fit=crop" class="carousel-img" alt="Bouquet 2">
+            <div class="carousel-caption">$18 Bouquet</div>
+          </div>
+          
+          <div class="carousel-item">
+            <img src="https://lh3.googleusercontent.com/d/1lAwpCyrj6eSSIKk8ajBXodXL0XjY_Wgj?w=400&auto=format&fit=crop" class="carousel-img" alt="Bouquet 3">
+            <div class="carousel-caption">My Partner, Paul</div>
+          </div>
+          
+          <div class="carousel-item">
+            <img src="https://lh3.googleusercontent.com/d/1TCGrQOAhctQ-ltBCsHBhnTA2qmCrMel1?w=400&auto=format&fit=crop" class="carousel-img" alt="Bouquet 4">
+            <div class="carousel-caption">Samus, our senior Golden</div>
+          </div>
+
+        </div>
+        <button class="carousel-btn" onclick="scrollCarousel(1)">❯</button>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         TAB 7: MAP / LAYOUT — unchanged from original
+         ===================================================================== -->
+    <div id="tab-map" class="tab-content">
+      <div class="map-placeholder">
+        <p>🗺️ Garden map configuration coming soon!</p>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         TAB 8: ABOUT ME — moved to end, unchanged from original
+         ===================================================================== -->
+    <div id="tab-ab" class="tab-content">
+      <p style="margin-bottom: 20px;">As a certified Master Gardener through the University of California, my passion centers around educating my community on sustainable home horticulture. More specifically, my interests are in sustainable regional cultivation, trial garden tracking, and maximizing soil health to produce fruit, vegetable, and flower crops. 2026 kicks off my journey in dahlia hybridizing.</p>
+      <p>I'm also a partner to a wonderful husband, a dog mom, traveler, book reader, and during the day I work in technology helping to improve the data infrastructure driving AI products and tools while also teaching graduate students at UC Berkeley.</p>
+    </div>
+
+  </div><!-- /info-container -->
+</section>
+
+<footer>
+  <div>© 2026 Kira's Garden. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+/* Mobile tab "Menu" toggle: expands/collapses the full list of tabs,
+   tucked behind a small hamburger control so only the active tab shows by default. */
+function toggleTabMenu() {
+  const container = document.getElementById('tabContainer');
+  const btn = document.getElementById('tabMenuToggle');
+  const isOpen = container.classList.toggle('tabs-open');
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+function closeTabMenu() {
+  document.getElementById('tabContainer').classList.remove('tabs-open');
+  document.getElementById('tabMenuToggle').setAttribute('aria-expanded', 'false');
+}
+
+/* Controls tab switching across the info panels.
+   Each tab also has an address (index.html#home, #practices …) so the
+   catalog pages can link straight back to a tab. */
+function setTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+  closeTabMenu(); // collapse the mobile tab menu back down to just the newly active tab
+  history.replaceState(null, '', tabId === 'tab-welcome' ? location.pathname : '#' + tabId.replace('tab-', ''));
+  if (tabId === 'tab-home') loadHomeDahlias();
+}
+function openTabFromHash() {
+  const id = 'tab-' + location.hash.slice(1);
+  const btn = document.querySelector(`.tab-btn[onclick*="'${id}'"]`);
+  if (location.hash && document.getElementById(id) && btn && !btn.hidden) setTab(id, btn);
+}
+
+/* Home Garden tab: dahlias whose "2027 Garden" is one of HOME_GARDENS (config.js) */
+let homeLoaded = false;
+function loadHomeDahlias() {
+  if (homeLoaded) return; homeLoaded = true;
+  const box = document.getElementById('home-dahlias');
+  const list = box.querySelector('.mini-list'), note = box.querySelector('.fine-print');
+  const esc = v => String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const cb = '_home_' + Date.now();
+  const s = document.createElement('script');
+  const fail = () => { note.textContent = "The 2027 list couldn't be loaded right now. Try again in a minute."; homeLoaded = false; };
+  const t = setTimeout(fail, 15000);
+  window[cb] = rows => {
+    clearTimeout(t); delete window[cb]; s.remove();
+    if (!Array.isArray(rows)) return fail();
+    const here = rows.filter(r => window.HOME_GARDENS.includes(String(r['2027 Garden'] || '').trim()))
+      .sort((a, b) => String(a['2027 Loc #']).localeCompare(String(b['2027 Loc #']), undefined, { numeric: true }) || a.Variety.localeCompare(b.Variety));
+    if (!here.length) {
+      note.innerHTML = 'No dahlias are planted in the home garden yet for 2027. Beds go in during spring, so check back then. Everything I\'m growing this year is in <a href="catalog-2027.html">Dahlia Planning - 2027</a>.';
+      return;
+    }
+    list.innerHTML = here.map(r => `<li>${String(r.PhotoUrl).startsWith('http') ? `<img src="${esc(r.PhotoUrl)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;mini-ph&quot;></span>'">` : '<span class="mini-ph"></span>'}<span>${esc(r.Variety)}<span class="mini-loc">${esc([r['2027 Garden'], r['2027 Loc #']].filter(Boolean).join(' · '))}</span></span></li>`).join('');
+    note.innerHTML = `${here.length} ${here.length === 1 ? 'variety' : 'varieties'} so far. Photos and notes are in <a href="catalog-2027.html?garden=${window.HOME_GARDENS.join(',')}">Dahlia Planning - 2027</a>.`;
+  };
+  s.src = window.FEED_URL + '?tab=2027&callback=' + cb;
+  s.onerror = () => { clearTimeout(t); fail(); };
+  document.head.appendChild(s);
+}
+
+/* Horizontal Scroll logic step sizing commands for Bouquet Scroller arrows */
+function scrollCarousel(direction) {
+  const container = document.getElementById('bouquet-carousel');
+  const scrollAmount = 280; // Item pixel thumbnail box width value + gaps
+  container.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+}
+
+/* Initial Core Setup Launcher once background processes complete document trees */
+window.addEventListener('hashchange', openTabFromHash);
+window.addEventListener("DOMContentLoaded", () => {
+  openTabFromHash();
+  initVisitorCounter();    /* Launch metrics tracker updates */
+});
+
+/* Controls Visitor Metric API tracking hooks setup structures */
+function initVisitorCounter() {
+  const namespace = "kiras-garden-zone9b"; 
+  const key = "home-visits";
+  
+  fetch(`https://api.countapi.xyz/hit/${namespace}/${key}`)
+    .then(res => res.json())
+    .then(data => {
+      if(data && data.value) {
+        document.getElementById('visitor-count').textContent = data.value;
+      } else {
+        document.getElementById('visitor-count').textContent = "Active";
+      }
+    })
+    .catch(() => {
+      document.getElementById('visitor-count').textContent = "Active";
+    });
+}
+</script>
+</body>
+</html>

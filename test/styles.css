@@ -1,0 +1,810 @@
+/* ==========================================================================
+   COLOR PALETTE & VARIABLES
+   Change these hex codes to completely alter the website's theme colors.
+   ========================================================================= */
+:root{
+  --bg: #2F3538;          /* Primary dark color (Navbar, Footer backgrounds) */
+  --surface: #F8F9FA;     /* Page background color */
+  --surface2: #E1D5E7;    /* Secondary background container color (Tabs body background) */
+  --pink: #D4A5A5;        /* Accents, borders, and active underlines */
+  --green: #707A8A;       /* Standard green/gray muted treatment */
+  --text: #2F3538;        /* Core text color */
+  --muted: #707A8A;       /* Subtitles, notes, and labels */
+  --mint: #BFF2E2;        /* Bright highlight accent color */
+  --shadow: 0 4px 18px rgba(47,53,56,.06); /* Drop shadows for cards */
+
+  /* — Fonts: change these two lines to update typography site-wide — */
+  --font-primary: Verdana, Georgia, serif;     /* Body / long-form text   */
+  --font-ui:      Verdana, Georgia, sans-serif; /* Buttons, labels, nav   */
+
+  /* — Size tokens: change these to resize key components site-wide —
+     (replaces hardcoded pixel values flagged as inflexible)          */
+  --base-font-size:  13px;                     /* Controls default scaling size across elements */
+  --sidebar-w:       clamp(240px, 25%, 340px); /* Sidebar desktop width */
+  --card-img-ratio:  4 / 3;                    /* Width of each image thumbnail box in the horizontal scroller */
+  --carousel-card-w: clamp(200px, 28vw, 260px);/* Width of each image thumbnail box in the horizontal scroller */
+  --dog-hero-max:    466px;                    /* Width of the top landscape-oriented hero dog image */
+  --dog-thumb-max:   225px;                    /* Width of the 2 secondary square images below the hero */
+  --profile-size:    clamp(80px, 11vw, 150px); /* Header profile circle */
+  --icon-size:       1.5rem;                   /* Social Icon Dimensions */
+  --btn-size:        2.8rem;                   /* Circular buttons (close, fav, carousel) */
+  --radius:          12px;                     /* Standard corner rounding */
+  --radius-sm:       8px;                      /* Inputs, tags */
+  --radius-lg:       16px;                     /* Modal window */
+}
+
+/* Base resets across all web viewports */
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  font-size: var(--base-font-size); /* Controls default scaling size across elements */
+}
+
+body{
+  font-family: var(--font-primary);
+  background:var(--surface);
+  min-height:100vh;
+  font-size:1rem;
+  color:var(--text);
+  scroll-behavior:smooth;
+}
+
+/* ==========================================================================
+   THE "GOLDEN HOUR" TAB: LAYOUT STYLES
+   Controls sizes and behavior of the dog rescue gallery rows.
+   ========================================================================= */
+.rescue-layout {
+  display: flex;
+  gap: 2rem;       
+  align-items: flex-start;
+}
+.rescue-images {
+  display: flex;
+  flex-direction: column;   
+  gap: 1.2rem;            
+  flex-shrink: 0;        
+  align-items: center;      
+  width: min(var(--dog-hero-max), 100%); /* FIX: give this column a definite width matching the hero image, otherwise the row below has no defined width to base its percentage-sized children on, and the whole column balloons to the page width, shoving the text column out of the layout */
+}
+.rescue-gallery-row {
+  display: flex;
+  gap: 1.2rem;
+  width: 100%; /* FIX: inherits the definite width from .rescue-images above, so the 50%-based .dog-photo widths resolve correctly */
+}
+.dog-photo-hero {
+  width: min(var(--dog-hero-max), 100%); /* Width of the top landscape-oriented hero dog image */
+  height: auto;
+  border-radius: var(--radius);
+  border: 4px solid #fff;
+  object-fit: cover;     
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+.dog-photo {
+  width: min(var(--dog-thumb-max), calc(50% - 0.6rem)); /* Width of the 2 secondary square images below the hero */
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  border: 4px solid #fff;
+  object-fit: cover;     
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* Responsive adjustment for small/mobile devices */
+@media (max-width: 520px) {
+  .rescue-images {
+    width: 100%;
+    padding: 0 1rem;
+  }
+  .rescue-gallery-row {
+    width: 100%;
+    justify-content: center;
+  }
+  .dog-photo-hero {
+    width: 100%;
+  }
+  .dog-photo {
+    width: calc(50% - 0.6rem);
+    aspect-ratio: 1 / 1;
+  }
+}
+.rescue-text {
+  flex: 1;              
+}
+.rescue-text p {
+  margin-bottom: 1rem;
+}
+.rescue-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   GARDEN NETWORK LINKS LIST (Dandelion & Rozaview Layout)
+   ========================================================================= */
+.garden-network {
+  margin-top: 1.2rem;
+  list-style-type: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.network-item {
+  display: flex;
+  flex-wrap: wrap;       
+  align-items: center;
+  justify-content: start;
+  gap: 0.5rem 0.8rem;    
+  font-size: 1.46rem;
+  line-height: 1.3;
+}
+.network-link {
+  color: var(--text);
+  font-weight: bold;
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+  text-underline-offset: 4px;
+  transition: color 0.2s;
+  display: inline-block;
+}
+.network-link:hover { color: var(--green); }
+.network-amp {
+  color: var(--muted);
+  padding: 0 0.1rem;
+}
+/* Social Icon Dimensions & Fill Colors */
+.ig-icon { width: var(--icon-size); height: var(--icon-size); fill: currentColor; color: #e1306c; display: block; }
+.web-icon { width: var(--icon-size); height: var(--icon-size); fill: currentColor; color: var(--green); display: block; }
+
+/* ==========================================================================
+   BOUQUET CAROUSEL / GALLERY STYLES
+   ========================================================================== */
+.gallery-intro {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.carousel-container {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  display: flex;
+  gap: 1.2rem;
+  padding: 0.5rem;
+  width: 100%;
+  scrollbar-width: thin;
+}
+.carousel-container::-webkit-scrollbar {
+  height: 6px;
+}
+.carousel-container::-webkit-scrollbar-thumb {
+  background-color: var(--pink);
+  border-radius: 10px;
+}
+.carousel-item {
+  flex: 0 0 var(--carousel-card-w); /* Width of each image thumbnail box in the horizontal scroller */
+  background: #fff;
+  border-radius: var(--radius);
+  border: 4px solid #fff;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.carousel-img {
+  width: 100%;
+  aspect-ratio: 260 / 270;
+  object-fit: cover;
+}
+.carousel-caption {
+  padding: 0.6rem;
+  font-size: 1.2rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--text);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.carousel-btn {
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  width: var(--btn-size);
+  height: var(--btn-size);
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  user-select: none;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.carousel-btn:hover { transform: scale(1.1); }
+
+/* ==========================================================================
+   NAVIGATION BAR STYLES
+   ========================================================================== */
+.navbar {
+  background: var(--bg);
+  border-bottom: 3px solid var(--pink);
+  padding: 0.8rem 2rem;
+}
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+.nav-logo {
+  color: #F8F9FA;
+  font-size: 1.6rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+/* Menu group: holds the IG link + nav links, displayed inline next to the logo */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.nav-ig-link {
+  display: flex;
+  align-items: center;
+  color: #E1D5E7;
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: 1.25rem;
+  font-weight: 600;
+  gap: 0.4rem;
+  background: rgba(255,255,255,0.08);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  transition: all 0.2s;
+}
+.nav-ig-link:hover {
+  color: var(--mint);
+  background: rgba(255,255,255,0.15);
+}
+
+/* ==========================================================================
+   HEADER / HERO SECTION
+   ========================================================================== */
+header {
+  background-image: linear-gradient(rgba(47, 53, 56, 0.5), rgba(47, 53, 56, 0.5)), url('https://lh3.googleusercontent.com/d/1A3raWsspM7z9qMNMJFgo5CctmOqVCMqW');
+  background-size: cover;
+  background-position: center;
+  padding: 3.0rem 2rem;
+  border-bottom: 4px solid var(--pink);
+}
+.header-container {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.profile-photo {
+  width: var(--profile-size);
+  height: var(--profile-size);
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+header h1{color:#F8F9FA;font-size:clamp(1.8rem, 4vw, 3.26rem);font-weight:normal;letter-spacing:.03em}
+header p{color:#E1D5E7;font-style:italic;margin-top:.4rem;font-size:1.6rem;max-width:800px;line-height:1.4}
+
+/* ==========================================================================
+   TABBED PANELS AREA
+   ========================================================================== */
+.info-section { 
+  background: var(--surface); 
+  padding: 2.5rem 2rem 2.5rem; 
+}
+.info-container { 
+  max-width: 1200px; 
+  margin: 0 auto; 
+}
+.tab-container {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--surface2);
+  margin-bottom: 0rem; 
+  flex-wrap: wrap; 
+}
+.tab-btn {
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: none;
+  font-family: var(--font-ui);
+  font-size: 1.41rem;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active {
+  color: var(--text);
+  border-bottom-color: var(--pink);
+  font-weight: bold;
+}
+/* Small "Menu" hamburger toggle for the tab bar — only shown on mobile (see media query below).
+   On desktop this stays hidden and the full row of tabs displays as usual. */
+.tab-menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 0.8rem;
+}
+.tab-toggle-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.tab-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--muted);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.tab-menu-toggle[aria-expanded="true"] .tab-toggle-bar:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.tab-menu-toggle[aria-expanded="true"] .tab-toggle-bar:nth-child(2) { opacity: 0; }
+.tab-menu-toggle[aria-expanded="true"] .tab-toggle-bar:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+.tab-menu-label {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.tab-content { 
+  display: none; 
+  padding: 2rem;               
+  background: var(--surface2); 
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);
+  animation: fadeIn 0.3s ease; 
+}
+.tab-content.active { display: block; }
+.tab-content p { line-height: 1.8; font-size: 1.46rem; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.map-placeholder {
+  border: 2px dashed var(--muted);
+  border-radius: var(--radius-sm);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: rgba(255,255,255,0.4);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   GARDEN TAB: INFO CARDS (used in  Garden & Community Garden tabs)
+   ========================================================================== */
+.garden-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-top: 1.4rem;
+}
+@media (max-width: 700px) {
+  .garden-info-grid { grid-template-columns: 1fr; }
+}
+.garden-info-card {
+  background: rgba(255,255,255,0.6);
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+  border-left: 4px solid var(--pink);
+}
+.garden-info-card h3 {
+  font-family: var(--font-ui);
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+.garden-info-card p,
+.garden-info-card li {
+  font-size: 1.36rem;
+  line-height: 1.75;
+}
+.garden-info-card ul {
+  padding-left: 1.2rem;
+}
+.garden-intro-block {
+  background: rgba(255,255,255,0.5);
+  border-radius: 10px;
+  padding: 1.3rem 1.6rem;
+  margin-bottom: 0.4rem;
+  font-size: 1.46rem;
+  line-height: 1.8;
+}
+
+/* ==========================================================================
+   GARDEN PRACTICES TAB: SECTION STYLING
+   ========================================================================== */
+.practice-section {
+  margin-bottom: 2rem;
+}
+.practice-section:last-child {
+  margin-bottom: 0;
+}
+.practice-heading {
+  font-family: var(--font-ui);
+  font-size: 1.55rem;
+  font-weight: bold;
+  color: var(--text);
+  border-bottom: 2px solid var(--pink);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.practice-body {
+  font-size: 1.41rem;
+  line-height: 1.85;
+  color: var(--text);
+}
+.practice-body p {
+  margin-bottom: 0.8rem;
+}
+.practice-body p:last-child {
+  margin-bottom: 0;
+}
+.practice-callout {
+  background: rgba(255,255,255,0.55);
+  border-radius: 10px;
+  padding: 1rem 1.4rem;
+  margin-top: 0.8rem;
+  border-left: 4px solid var(--mint);
+  font-size: 1.36rem;
+  line-height: 1.75;
+}
+.practice-callout ul {
+  padding-left: 1.2rem;
+  margin-top: 0.4rem;
+}
+.practice-callout li {
+  margin-bottom: 0.3rem;
+}
+
+/* ==========================================================================
+   MAIN SYSTEM LAYOUT & FILTER SIDEBAR
+   ========================================================================== */
+.container-layout { display: flex; background: var(--surface); border-top: 2px solid var(--surface2); }
+#controls {
+  width: var(--sidebar-w);        /* Sidebar desktop width */
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border-right: 2px solid var(--surface2);
+  flex-shrink: 0;
+}
+#main { padding: 2rem; flex: 1; }
+#count { font-family: var(--font-ui); font-size: 1.41rem; color: var(--muted); margin-bottom: 1.1rem; }
+
+/* ==========================================================================
+   DAHLIA CARD GRID SYSTEM
+   Responsive settings controlling card counts per row.
+   ========================================================================== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr); /* Default: 4 items per row */
+  gap:1.5rem;
+}
+
+@media(max-width:1200px){
+  .grid{ grid-template-columns:repeat(3,1fr); } /* Window shrinking: 3 items per row */
+}
+
+@media(max-width:920px){
+  .grid{ grid-template-columns:repeat(2,1fr); } /* Tablet mode: 2 items per row */
+}
+
+@media(max-width:600px){
+  .grid{ grid-template-columns:1fr; }          /* Smartphone mode: 1 item per row */
+}
+
+/* Core styling configurations for individual cultivar display cards */
+.card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  cursor:pointer;position:relative;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;border:1px solid var(--surface2)}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 26px rgba(47,53,56,.12)}
+.cph{width:100%;aspect-ratio:var(--card-img-ratio);display:flex;align-items:center;justify-content:center;font-size:4.75rem;flex-shrink:0}
+.cimg{width:100%;aspect-ratio:var(--card-img-ratio);object-fit:cover;display:block;flex-shrink:0}
+
+.cbody{padding:1.2rem;flex:1;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;gap:.6rem}
+
+.cname{
+  font-size:1.35rem;
+  font-weight:bold;
+  font-style:italic;
+  color:var(--text);
+  line-height:1.3; 
+  width: 100%; 
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;         /* Max name lines allowed before clamping with '...' */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: calc(1.35rem * 1.3 * 2); 
+}
+
+.ctags {display:flex;flex-direction:column;gap:.5rem;justify-content:center;align-items:stretch; width: 100%;}
+.tag-row-1, .tag-row-2, .tag-row-3, .tag-row-4 { display:flex; justify-content:center; align-items:stretch; gap:.35rem; width:100%; }
+.tag-row-3 .tag { width: 100%; }
+
+/* Split Est. Height / Bloom Size badges, each taking half the row width */
+.dim-badge {
+  flex: 1 1 50%;
+  background: #fff3e0;
+  color: #7a4a00;
+  padding: .3rem .5rem;
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+.dim-lbl { font-size: .95rem; text-transform: uppercase; letter-spacing: 0.03em; opacity: 0.85; }
+.dim-val { font-size: 1.21rem; font-weight: bold; }
+
+.tag{padding:.25rem .7rem;border-radius:var(--radius);font-size:1.21rem;font-family:var(--font-ui);display:inline-flex;align-items:center;justify-content:center;text-align:center;}
+
+.tl{background:var(--surface2);color:var(--text)}
+.ty{background:#fff3e0;color:#7a4a00}
+.fbtn{position:absolute;top:.55rem;right:.55rem;background:rgba(255,255,255,.92);border:none;
+  border-radius:50%;width:var(--btn-size);height:var(--btn-size);font-size:1.51rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;z-index:2}
+
+/* Color codes mapping badge rules for Location Number fields on individual cards */
+.loc-badge {
+  background: #f0e6ff;
+  color: #4b0082;
+  padding: .3rem .8rem;
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+  width: 100%;
+}
+.loc-lbl {
+  font-size: 1.01rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  opacity: 0.85;
+}
+.loc-val {
+  font-size: 1.36rem;
+  font-weight: bold;
+}
+
+/* Color codes mapping active cultivation states */
+.loc-tag {background:var(--mint);color:#1c3d33;font-weight:bold; width:100%;}
+.planted{background:#e6f4e6;color:#1a5c1a}
+.died{background:#fce8e8;color:#8c1a1a}
+.culled{background:#fdf3e6;color:#7a4a00}
+.cutting{background:#e8f0fc;color:#1a3a7a}
+.tuber{background:#f3eafc;color:#4a1a7a}
+
+.confirmed-tag { background: #e0f7fa; color: #006064; font-weight: bold; }
+.card-notes { font-size: 1.05rem; color: var(--muted); font-style: italic; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0.25rem; line-height: 1.4; width: 100%; text-align: center; }
+.card-credits { font-size: 1.11rem; color: #a0aab5; font-family: var(--font-ui); text-transform: uppercase; margin-top: 0.2rem; margin-bottom: 0.3rem; width: 100%; text-align: center; }
+
+/* ==========================================================================
+   MODAL WINDOW STYLES (Light-box Popup)
+   ========================================================================== */
+.overlay{display:none;position:fixed;inset:0;background:rgba(47,53,56,.6);z-index:100;align-items:center;justify-content:center;padding:1rem}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:var(--radius-lg);max-width:600px;width:100%;max-height:92vh;overflow-y:auto;position:relative}
+.mbody{padding:1.5rem 2rem 2rem}
+.mname{font-size:2.26rem;font-style:italic;margin-bottom:.7rem;line-height:1.3}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;background:var(--surface2);border-radius:10px;padding:1.1rem;margin-bottom:1rem;font-family:var(--font-ui)}
+.ml{font-size:1.21rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.mv{font-weight:bold;font-size:1.41rem;margin-top:.1rem}
+.mclose{position:absolute;top:.7rem;right:.7rem;background:rgba(255,255,255,.92);border:none;border-radius:50%;width:var(--btn-size);height:var(--btn-size);font-size:1.61rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+
+/* ==========================================================================
+   FILTER BUTTONS, INPUTS & LOADER SPIN ANIMATION
+   ========================================================================== */
+#loading{text-align:center;padding:5rem 2rem;font-family:var(--font-ui);color:var(--muted);width:100%}
+.spin{width:var(--btn-size);height:var(--btn-size);border:3px solid var(--surface2);border-top-color:var(--pink);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1.2rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{grid-column:1/-1;text-align:center;padding:4rem 2rem;font-family:var(--font-ui);color:var(--muted)}
+.search{position:relative;width:100%}
+.search input{width:100%;padding:.6rem 1rem .6rem 2.2rem;border:2px solid var(--surface2);border-radius:25px;font-size:1.41rem;font-family:inherit;outline:none;color:var(--text)}
+.search::before{content:'🔍';position:absolute;left:.7rem;top:50%;transform:translateY(-50%);font-size:1.31rem}
+.fg{display:flex;flex-direction:column;gap:.4rem;align-items:flex-start;width:100%}
+.fg-pills {display:flex;flex-wrap:wrap;gap:.4rem;align-items:stretch;}
+.flbl{font-size:1.24rem;color:var(--muted);font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.05em;font-weight:bold}
+.pill{padding:.4rem .9rem;border-radius:20px;border:2px solid var(--surface2);background:#fff;font-size:1.28rem;cursor:pointer;transition:all .15s;font-family:var(--font-ui);color:var(--text);display:inline-flex;align-items:center;justify-content:center;}
+.pill.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.pill.fon{background:var(--bg);color:#fff;border-color:var(--bg)}
+select#srt{width:100%;padding:.5rem .65rem;border:2px solid var(--surface2);border-radius:var(--radius-sm);font-size:1.31rem;font-family:inherit;background:#fff;color:var(--text);outline:none}
+
+/* ==========================================================================
+   FOOTER SECTION
+   ========================================================================== */
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: var(--bg);
+  color: #E1D5E7;
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  border-top: 3px solid var(--pink);
+}
+.tracker-box {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.4rem 1rem;
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  color: var(--mint);
+}
+
+/* ==========================================================================
+   FILTER NOTICE BANNER (shown at bottom of garden-specific tabs)
+   ========================================================================== */
+.filter-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+  padding: 0.9rem 1.3rem;
+  background: rgba(191,242,226,0.35);
+  border: 1.5px solid var(--mint);
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  font-size: 1.31rem;
+  color: var(--text);
+}
+.filter-notice a {
+  color: var(--text);
+  font-weight: bold;
+  text-decoration-color: var(--pink);
+  text-underline-offset: 3px;
+}
+.filter-notice-clear {
+  padding: 0.3rem 0.9rem;
+  background: #fff;
+  border: 1.5px solid var(--muted);
+  border-radius: 15px;
+  font-size: 1.18rem;
+  font-family: var(--font-ui);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.filter-notice-clear:hover { border-color: var(--text); color: var(--text); }
+
+/* Layout overrides for mobile devices */
+@media(max-width:920px){
+  .container-layout { flex-direction: column; }
+  #controls { width: 100%; border-right: none; border-bottom: 2px solid var(--surface2); }
+  
+  .rescue-layout { flex-direction: column; gap: 1.5rem; align-items: center; text-align: center; }
+  .rescue-images { justify-content: center; align-items: center; width: 100%; }
+  .rescue-gallery-row { justify-content: center; width: 100%; }
+  .dog-photo-hero { max-width: var(--dog-thumb-max); } 
+  .tab-content { border-radius: 0 0 var(--radius) var(--radius); padding: 1.5rem; }
+  
+  .tab-content p { text-align: center; }
+  .garden-network { justify-content: center; align-items: center; margin: 1.2rem auto 0; }
+
+  .network-item {
+    justify-content: center; 
+    text-align: center;
+    padding: 0.4rem 0;
+  }
+  .network-amp {
+    display: block;
+    width: 100%;             
+    margin: 0.2rem 0;
+  }
+  /* Top nav on mobile: stack logo above the IG link, always visible (no hamburger) */
+  .nav-container { flex-wrap: wrap; }
+  .nav-menu {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 0.8rem;
+  }
+
+  /* Tab bar menu: collapse the 8 tabs down to just the active one, tucked behind a "Menu" toggle */
+  .tab-menu-toggle { display: flex; }
+  .tab-container {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    border-bottom: none;
+  }
+  .tab-btn { display: none; width: 100%; text-align: left; }
+  .tab-btn.active { display: block; }
+  .tab-container.tabs-open {
+    border-bottom: 2px solid var(--surface2);
+    margin-bottom: 0.5rem;
+  }
+  .tab-container.tabs-open .tab-btn {
+    display: block;
+    border-bottom: 1px solid var(--surface2);
+  }
+  .tab-container.tabs-open .tab-btn.active { border-bottom-color: var(--pink); }
+}
+
+/* ==========================================================================
+   ADDITIONS FOR THE 2027 / 2026 PAGES (layout only; colors and fonts unchanged)
+   ========================================================================== */
+/* Catalog tabs are links (<a>), so they need the button look */
+a.tab-btn { text-decoration: none; }
+@media (min-width: 921px) { a.tab-btn { display: inline-block; } }
+.tab-btn[hidden] { display: none !important; }
+
+/* Filter groups on the catalog pages */
+#filters { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* Extra status colours */
+.tag-row-5 { display:flex; justify-content:center; align-items:stretch; gap:.35rem; width:100%; flex-wrap:wrap; }
+.potted{background:#e6f7f2;color:#1c5c4a}
+.storage{background:#f1f1ef;color:#4a4a44}
+.missing{background:#fff6d9;color:#6b5300}
+.sale-tag{background:#fde8f0;color:#7a1a46;font-weight:bold}
+
+/* In-text links inside the info tabs */
+.tab-content p a, .tab-content li a:not(.network-link) {
+  color: var(--text); font-weight: bold;
+  text-decoration-color: var(--pink); text-underline-offset: 3px;
+}
+.tab-content p a:hover, .tab-content li a:not(.network-link):hover { color: var(--muted); }
+
+/* Home Garden tab: this season's dahlias */
+.garden-dahlias { margin-top: 1.6rem; background: rgba(255,255,255,0.6); border-radius: 10px; padding: 1.2rem 1.4rem; border-left: 4px solid var(--pink); }
+.garden-dahlias h3 { font-family: var(--font-ui); font-size: 1.3rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: .8rem; }
+.mini-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .8rem; }
+.mini-list li { display: flex; gap: .8rem; align-items: center; font-family: var(--font-ui); font-size: 1.3rem; }
+.mini-list img, .mini-list .mini-ph { width: 56px; height: 56px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; background: var(--surface2); }
+.mini-list .mini-loc { display: block; color: var(--muted); font-size: 1.15rem; }
+.tab-content p.fine-print { font-family: var(--font-ui); font-size: 1.15rem; color: var(--muted); margin-top: .6rem; line-height: 1.5; }
+

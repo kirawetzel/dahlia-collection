@@ -112,13 +112,12 @@ window.CATALOG = {
     const g = gv(d, '2027 Garden'), loc = gv(d, '2027 Loc #');
     const cat = statusCategory(gv(d, 'Current Year Status (2027)'));
     const plan = yn(gv(d, '2027?'));
+    /* One row per item; an empty row stays in place so the rows line up across cards */
     return `
-      <div class="tag-row-1">${g ? `<span class="tag loc-tag">📍 ${esc(g)}</span>` : hidden}</div>
-      <div class="tag-row-2">${loc ? `<div class="loc-badge"><span class="loc-lbl">2027 Loc # [Row-Pos]</span><span class="loc-val">${esc(loc)}</span></div>` : hidden}</div>
-      <div class="tag-row-5">
-        ${cat ? `<span class="tag ${STATUS_CLASS[cat] || 'tl'}">${esc(cat)}</span>` : ''}
-        ${plan ? `<span class="tag tl">2027: ${esc(plan)}</span>` : ''}
-      </div>`;
+      <div class="tag-row-1">${g ? `<span class="tag loc-tag">📍 ${esc(g)}</span>` : ''}</div>
+      <div class="tag-row-2">${loc ? `<div class="loc-badge"><span class="loc-lbl">2027 Loc # [Row-Pos]</span><span class="loc-val">${esc(loc)}</span></div>` : ''}</div>
+      <div class="tag-row-5">${cat ? `<span class="tag ${STATUS_CLASS[cat] || 'tl'}">${esc(cat)}</span>` : ''}</div>
+      <div class="tag-row-5">${plan ? `<span class="tag tl">2027: ${esc(plan)}</span>` : ''}</div>`;
   },
   modalFields: ['Current Year Status (2027)', '2027?', '2027 In hand?', '2027 Garden', '2027 Loc #',
     'Est. Height', 'Form', 'Bloom Size', '2027 Confirmed?', '2026 Confirmed?', 'Primary Color Family']

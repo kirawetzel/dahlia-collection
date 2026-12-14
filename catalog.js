@@ -165,20 +165,23 @@ function render(list) {
     const h = gv(d, 'Est. Height'), bs = gv(d, 'Bloom Size');
     const click = C.popup === false ? ' style="cursor:default"' : ` onclick="openModal(${i})"`;
     return `<div class="card"${click}>
-      <div class="cph" style="background:${cardBg(n)};${img ? 'display:none' : ''}">🌸</div>
-      ${img ? `<img class="cimg" src="${esc(img)}" alt="${esc(n)}" loading="lazy" onerror="this.style.display='none';this.previousElementSibling.style.display='flex'">` : ''}
+      <div class="cphoto"><div class="cph" style="background:${cardBg(n)};${img ? 'display:none' : ''}">🌸</div>${img ? `<img class="cimg" src="${esc(img)}" alt="${esc(n)}" loading="lazy" onerror="this.style.display='none';this.previousElementSibling.style.display='flex'">` : ''}</div>
       <div class="cbody">
         <div class="cname">${esc(n)}</div>
         <div class="ctags">
           ${C.cardTop(d) || ''}
-          <div class="tag-row-3">${blankish(gv(d, 'Form')) ? hidden : `<span class="tag tl">${esc(gv(d, 'Form'))}</span>`}</div>
-          <div class="tag-row-4">${(h || bs) ? `<div class="dim-badge"><span class="dim-lbl">Est. Height</span><span class="dim-val">${h ? esc(h) : '—'}</span></div><div class="dim-badge"><span class="dim-lbl">Bloom Size</span><span class="dim-val">${bs ? esc(bs) : '—'}</span></div>` : hidden}</div>
+          <div class="tag-row-3">${blankish(gv(d, 'Form')) ? '' : `<span class="tag tl">${esc(gv(d, 'Form'))}</span>`}</div>
+          <div class="tag-row-4">${(h || bs) ? `<div class="dim-badge"><span class="dim-lbl">Est. Height</span><span class="dim-val">${h ? esc(h) : '—'}</span></div><div class="dim-badge"><span class="dim-lbl">Bloom Size</span><span class="dim-val">${bs ? esc(bs) : '—'}</span></div>` : ''}</div>
         </div>
-        ${credit ? `<div class="card-credits">📸 ${esc(credit)}</div>` : ''}
-        ${C.notesKey && gv(d, C.notesKey) ? `<div class="card-notes">${notesHtml(gv(d, C.notesKey))}</div>` : ''}
+        <div class="card-credits">${credit ? `📸 ${esc(credit)}` : ''}</div>
+        <div class="card-notes">${C.notesKey && gv(d, C.notesKey) ? notesHtml(gv(d, C.notesKey)) : ''}</div>
       </div>
     </div>`;
   }).join('');
+  /* Every card has the same rows (photo, name, each tag row, credit, notes), so
+     each row lines up across the cards beside it even when a field is blank. */
+  const first = g.querySelector('.card');
+  if (first) g.style.setProperty('--card-rows', 2 + first.querySelector('.ctags').children.length + 2);
 }
 
 /* ---------- detail popup ---------- */

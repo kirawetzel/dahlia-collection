@@ -106,7 +106,9 @@ window.CATALOG = {
   ],
   cardTop: d => {
     const sale = gv(d, '2026 Sale');
-    return `<div class="tag-row-5">${inSale(d) === 'Yes' ? `<span class="tag sale-tag">2026 Sale: ${esc(sale)}</span>` : ''}${yn(gv(d, '2026 Confirmed?')) === 'Yes' ? `<span class="tag confirmed-tag">Confirmed</span>` : ''}</div>`;
+    /* Sale and Confirmed each get their own row so they line up across cards */
+    return `<div class="tag-row-5">${inSale(d) === 'Yes' ? `<span class="tag sale-tag">2026 Sale: ${esc(sale)}</span>` : ''}</div>
+      <div class="tag-row-5">${yn(gv(d, '2026 Confirmed?')) === 'Yes' ? `<span class="tag confirmed-tag">Confirmed</span>` : ''}</div>`;
   },
   modalFields: ['2026 Sale', 'Est. Height', 'Bloom Size', 'Form', '2026 Confirmed?', 'Primary Color Family']
 };

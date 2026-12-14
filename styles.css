@@ -811,3 +811,41 @@ a.tab-btn { text-decoration: none; }
 
 /* Header: keep the title readable now that the photo isn't dimmed all over */
 header h1 { text-shadow: 0 1px 3px rgba(0,0,0,.45), 0 2px 18px rgba(0,0,0,.35); }
+
+/* ==========================================================================
+   CARD ROW ALIGNMENT: each row of a card (name, garden, location, status,
+   form, size, credit, notes) lines up with the same row on the cards beside it,
+   even when a field is blank or wraps to two lines.
+   ========================================================================== */
+.cphoto { width: 100%; }
+@supports (grid-template-rows: subgrid) {
+  .grid .card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span var(--card-rows, 9);
+    row-gap: .5rem;
+    padding-bottom: 1.2rem;
+  }
+  .grid .card .cbody, .grid .card .ctags { display: contents; }
+  .grid .card .cname,
+  .grid .card .ctags > *,
+  .grid .card .card-credits,
+  .grid .card .card-notes { width: auto; margin: 0 1.2rem; align-self: start; }
+  .grid .card .cname { margin-top: .7rem; }
+  .grid .card .card-credits, .grid .card .card-notes { margin-top: 0; margin-bottom: 0; }
+}
+
+/* Empty rows take no height, so they don't leave gaps (only the small gap between rows) */
+@supports (grid-template-rows: subgrid) {
+  .grid .card { row-gap: .4rem; }
+  .grid .card .ctags > :empty, .grid .card .card-credits:empty, .grid .card .card-notes:empty { min-height: 0; }
+}
+/* The rows inside cards share the grid's row spacing, so keep that small
+   and put the space between rows of cards on the cards instead. */
+@supports (grid-template-rows: subgrid) {
+  .grid { row-gap: .4rem; }
+  .grid .card { row-gap: .4rem; margin-bottom: 1.1rem; }
+}
+@supports (grid-template-rows: subgrid) {
+  .grid .card .cname { height: auto; }
+}
